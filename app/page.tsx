@@ -15,9 +15,9 @@ import Rodape from '@/components/Rodape';
 import Servicos from '@/components/Servicos';
 import Temas from '@/components/Temas';
 
-// A página se refaz de hora em hora para a data da saúde entrar no ar no dia
-// certo sem deploy (ver lib/datas.ts).
-export const revalidate = 3600;
+// A página se refaz a cada 10 minutos (depois de uma visita) para a data da
+// saúde entrar no ar no dia certo sem deploy (ver lib/datas.ts).
+export const revalidate = 600;
 
 export default function Pagina() {
   return (

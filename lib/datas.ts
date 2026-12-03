@@ -4,8 +4,11 @@
  * Cada data entra aqui com antecedência, mas só aparece no site quando duas
  * coisas forem verdade: o Alexander aprovou o texto e a arte (o conteúdo leva
  * o nome dele, cláusula 5) e o dia da data já chegou no horário de Brasília.
- * A página se refaz de hora em hora (revalidate em app/page.tsx), então não
+ * A página se refaz a cada 10 minutos (revalidate em app/page.tsx), então não
  * precisa de deploy no dia.
+ *
+ * A arte só entra em public/ no mesmo commit que liga `aprovado`: antes disso
+ * ela ficaria aberta para quem adivinhar o endereço.
  *
  * Este arquivo não importa nada do projeto: o teste (scripts/datas.test.mjs)
  * roda direto no Node.

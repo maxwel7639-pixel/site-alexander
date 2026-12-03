@@ -31,15 +31,19 @@ export default function DatasDaSaude() {
 
       <ul
         className={s.fileira}
-        // Focável para rolar pelo teclado quando há mais cards que a tela.
-        tabIndex={0}
-        aria-label="Datas da saúde. Role para o lado para ver as anteriores."
+        // Focável só quando há o que rolar pelo teclado.
+        tabIndex={datas.length > 1 ? 0 : undefined}
+        aria-label={
+          datas.length > 1
+            ? 'Datas da saúde. Role para o lado para ver as anteriores.'
+            : 'Datas da saúde'
+        }
       >
         {datas.map((d) => (
           <li key={d.data} className={s.cartao}>
             <Image
               src={d.imagem}
-              alt={`${d.titulo} ${d.texto}`}
+              alt={d.titulo}
               width={1080}
               height={1350}
               sizes="(max-width: 440px) 82vw, 360px"
