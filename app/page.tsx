@@ -3,6 +3,7 @@ import BarraFixa from '@/components/BarraFixa';
 import Cabecalho from '@/components/Cabecalho';
 import ComoTrabalha from '@/components/ComoTrabalha';
 import Contato from '@/components/Contato';
+import DatasDaSaude from '@/components/DatasDaSaude';
 import Depoimentos from '@/components/Depoimentos';
 import Espaco from '@/components/Espaco';
 import Explicando from '@/components/Explicando';
@@ -13,6 +14,10 @@ import QuandoProcurar from '@/components/QuandoProcurar';
 import Rodape from '@/components/Rodape';
 import Servicos from '@/components/Servicos';
 import Temas from '@/components/Temas';
+
+// A página se refaz a cada 10 minutos (depois de uma visita) para a data da
+// saúde entrar no ar no dia certo sem deploy (ver lib/datas.ts).
+export const revalidate = 600;
 
 export default function Pagina() {
   return (
@@ -30,6 +35,7 @@ export default function Pagina() {
         <Servicos />
         <Temas />
         <QuandoProcurar />
+        <DatasDaSaude />
         <Explicando />
         <Formacao />
         <Depoimentos />

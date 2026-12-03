@@ -1,0 +1,90 @@
+.introducao {
+  margin-bottom: 2rem;
+  color: var(--bronze);
+  max-width: 56ch;
+}
+
+.fileira {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 1rem;
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  overscroll-behavior-x: contain;
+}
+
+.fileira:focus-visible {
+  outline: 2px solid var(--tiara);
+  outline-offset: 4px;
+}
+
+.cartao {
+  flex: 0 0 min(82vw, 360px);
+  scroll-snap-align: start;
+  background: #fffdf8;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.arte {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.legenda {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.nome {
+  margin: 0;
+  font-family: var(--fonte-titulo), Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.quando {
+  margin: 0.2rem 0 0.9rem;
+  color: var(--bronze);
+  font-size: 0.95rem;
+}
+
+.texto {
+  margin: 0 0 1.2rem;
+  line-height: 1.6;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--tinta);
+  border-radius: var(--raio);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 200ms, color 200ms;
+}
+
+.botao:hover {
+  background: var(--tinta);
+  color: var(--creme);
+}
+
+.icone {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao {
+    transition: none;
+  }
+}
