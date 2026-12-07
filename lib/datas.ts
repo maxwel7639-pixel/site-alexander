@@ -40,7 +40,7 @@ export const datasDaSaude: DataDaSaude[] = [
     imagem: '/img/datas/2026-12-11-dia-do-engenheiro.webp',
     mensagem:
       'Olá, Alexander. Vi a mensagem do Dia do Engenheiro no seu site e gostaria de conversar sobre cansaço e esgotamento.',
-    aprovado: false,
+    aprovado: true,
   },
 ];
 
