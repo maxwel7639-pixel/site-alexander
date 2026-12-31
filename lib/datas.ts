@@ -42,6 +42,18 @@ export const datasDaSaude: DataDaSaude[] = [
       'Olá, Alexander. Vi a mensagem do Dia do Engenheiro no seu site e gostaria de conversar sobre cansaço e esgotamento.',
     aprovado: true,
   },
+  {
+    data: '2027-01-01',
+    quando: '1º de janeiro',
+    nome: 'Janeiro Branco',
+    titulo: 'Cuidar da mente também é começar o ano.',
+    texto:
+      'Se algo tem pesado, procurar ajuda é um passo de cuidado, não de fraqueza. Falar sobre isso já é um começo.',
+    imagem: '/img/datas/2027-01-01-janeiro-branco.webp',
+    mensagem:
+      'Olá, Alexander. Vi a mensagem do Janeiro Branco no seu site e gostaria de conversar sobre cuidar da minha saúde mental.',
+    aprovado: true,
+  },
 ];
 
 /** Hoje no horário de Brasília, como AAAA-MM-DD. */
