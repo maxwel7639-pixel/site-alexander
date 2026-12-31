@@ -1,6 +1,9 @@
+'use client';
+
+import { useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { whatsappCom } from '@/lib/dados';
-import { datasDaSaude, datasVisiveis, hojeEmBrasilia } from '@/lib/datas';
+import { datasDaSaude, datasVisiveis, hojeEmFortaleza } from '@/lib/datas';
 import Secao from './Secao';
 import { IconeWhatsApp } from './Icones';
 import s from './DatasDaSaude.module.css';
@@ -8,17 +11,31 @@ import s from './DatasDaSaude.module.css';
 /**
  * Datas da saúde: o carrossel do aditivo nº 1 (02/12/2026).
  *
- * É uma fileira que rola para o lado, com encaixe por card. Sem JavaScript e
- * sem setas: o dedo no celular, a roda ou o trackpad no computador e, pelo
+ * É uma fileira que rola para o lado, com encaixe por card. A rolagem não usa
+ * JavaScript nem setas: o dedo no celular, a roda ou o trackpad no computador e, pelo
  * teclado, as setas depois de focar a fileira. Com uma data só, é um card.
  *
  * Fica depois dos quatro sinais: quem acabou de se perguntar "é hora de
  * procurar ajuda?" encontra o tema do mês já com a conversa começada.
  *
- * Sem nenhuma data aprovada no ar, a seção não aparece.
+ * O dia é calculado no navegador (ver lib/datas.ts): o HTML do build sai sem a
+ * seção, e ela entra quando há card na janela. Sem nenhum, não aparece.
  */
+
+/** Confere o relógio a cada 30 segundos e quando a aba volta para a frente. */
+function acompanharODia(mudou: () => void) {
+  const relogio = setInterval(mudou, 30_000);
+  document.addEventListener('visibilitychange', mudou);
+  return () => {
+    clearInterval(relogio);
+    document.removeEventListener('visibilitychange', mudou);
+  };
+}
+
 export default function DatasDaSaude() {
-  const datas = datasVisiveis(datasDaSaude, hojeEmBrasilia());
+  // No servidor não existe "hoje": null deixa a seção fora do HTML do build.
+  const hoje = useSyncExternalStore(acompanharODia, () => hojeEmFortaleza(), () => null);
+  const datas = hoje ? datasVisiveis(datasDaSaude, hoje) : [];
   if (datas.length === 0) return null;
 
   return (
